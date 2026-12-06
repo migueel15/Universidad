@@ -1,0 +1,91 @@
+twin: SIDE=128 STEPS=4096 HEATERS=2 TARGET=0.25
+genome: 28 bits, 7 per coordinate
+training sizes: [32, 64, 128, 256], validation: 64, population: 32
+one call to the twin costs 0.18 seconds on this machine
+
+=== What this run is about to cost ===
+phase A, 3 runs of 128 calls to the twin: about 1 minutes
+the measurements, 320 calls to the twin: about 1 minutes
+phases B, C and D, all on surrogates: about 3 minutes
+total the first time: about 5 minutes
+Both expensive parts are written to disk as they finish, so running
+this program a second time reads them back and takes three minutes.
+
+=== Phase A. Searching directly on the digital twin ===
+   run 0: 48 of 128 evaluations, best so far -0.183535
+   run 0: 64 of 128 evaluations, best so far -0.183535
+   run 0: 80 of 128 evaluations, best so far -0.183531
+   run 0: 96 of 128 evaluations, best so far -0.182741
+   run 0: 112 of 128 evaluations, best so far -0.182741
+   run 0: 128 of 128 evaluations, best so far -0.182699
+run 0: best fitness -0.182699, 128 evaluations, 23.1 seconds
+   run 1: 48 of 128 evaluations, best so far -0.185801
+   run 1: 64 of 128 evaluations, best so far -0.184628
+   run 1: 80 of 128 evaluations, best so far -0.183760
+   run 1: 96 of 128 evaluations, best so far -0.183760
+   run 1: 112 of 128 evaluations, best so far -0.182958
+   run 1: 128 of 128 evaluations, best so far -0.182346
+run 1: best fitness -0.182346, 128 evaluations, 23.3 seconds
+   run 2: 48 of 128 evaluations, best so far -0.182851
+   run 2: 64 of 128 evaluations, best so far -0.182851
+   run 2: 80 of 128 evaluations, best so far -0.182851
+   run 2: 96 of 128 evaluations, best so far -0.182851
+   run 2: 112 of 128 evaluations, best so far -0.181358
+   run 2: 128 of 128 evaluations, best so far -0.181358
+run 2: best fitness -0.181358, 128 evaluations, 23.1 seconds
+mean -0.182134, range -0.182699 to -0.181358
+
+=== The measurements, taken once ===
+   measuring: 16 of 320
+   measuring: 32 of 320
+   measuring: 48 of 320
+   measuring: 64 of 320
+   measuring: 80 of 320
+   measuring: 96 of 320
+   measuring: 112 of 320
+   measuring: 128 of 320
+   measuring: 144 of 320
+   measuring: 160 of 320
+   measuring: 176 of 320
+   measuring: 192 of 320
+   measuring: 208 of 320
+   measuring: 224 of 320
+   measuring: 240 of 320
+   measuring: 256 of 320
+   measuring: 272 of 320
+   measuring: 288 of 320
+   measuring: 304 of 320
+   measuring: 320 of 320
+320 measurements took 320 calls to the twin and 56.6 seconds
+
+=== Phase B. One surrogate, one search ===
+validation error 0.005750, built in 45.4 seconds using 0.2 MB
+2048 evaluations on the surrogate took 2.94 seconds
+the surrogate promised -0.184832, the twin says -0.182347, gap -0.002485
+
+=== Phase C. Surrogates of different quality ===
+ 32 samples,   16 trees: error 0.009713, built in 5.7 s, 0.1 MB
+ 32 samples,   64 trees: error 0.009186, built in 5.8 s, 0.1 MB
+ 32 samples,  256 trees: error 0.009092, built in 6.4 s, 0.3 MB
+ 64 samples,   16 trees: error 0.008963, built in 11.3 s, 0.1 MB
+ 64 samples,   64 trees: error 0.008181, built in 11.5 s, 0.1 MB
+ 64 samples,  256 trees: error 0.008115, built in 12.1 s, 0.3 MB
+128 samples,   16 trees: error 0.006770, built in 22.6 s, 0.1 MB
+128 samples,   64 trees: error 0.006549, built in 22.8 s, 0.1 MB
+128 samples,  256 trees: error 0.006520, built in 23.4 s, 0.3 MB
+256 samples,   16 trees: error 0.006137, built in 45.2 s, 0.1 MB
+256 samples,   64 trees: error 0.005750, built in 45.4 s, 0.1 MB
+256 samples,  256 trees: error 0.005621, built in 46.0 s, 0.3 MB
+registry written to registry.csv with 12 versions
+
+=== Phase D. Random search against the genetic algorithm ===
+30 runs of each algorithm, 256 evaluations each, same for both
+random: mean -0.185693, standard deviation 0.000830
+ssga: mean -0.184392, standard deviation 0.000355
+random, Shapiro-Wilk p-value 0.2448
+ssga, Shapiro-Wilk p-value 0.1138
+comparison with Welch t, p-value 1.943e-09
+below 0.05: True
+below 0.01: True
+
+Done. Copy this whole output into execution.txt
